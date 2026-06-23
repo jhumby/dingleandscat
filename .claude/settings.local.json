@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node scripts/update-readme.js)",
+      "Bash(nvm use *)",
+      "Bash(brew --version)"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+name: Update README
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [develop]
+
+jobs:
+  update-docs:
+    # Only run when the PR was actually merged, not just closed
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Regenerate README sections
+        run: node scripts/update-readme.js
+
+      - name: Commit changes if any
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "docs: auto-update README [skip ci]"
+          file_pattern: README.md
